@@ -59,6 +59,8 @@ $env:MERIDIAN = Join-Path $HOME "Overlook-Study"
 & $py -B -X utf8 sweep.py
 ```
 
+调色程序会把剪辑表写到缓存内的 `qa/shots.csv`。仓库里的原始剪辑表保持不变。调色后可用 `python ../timeline.py --check` 复核源码。
+
 打开 `$env:MERIDIAN\qa\samples.jpg` 查四镜共二十张试帧。`cache` 子目录有可编辑的 .blend，保存时会将 `studio/tex` 中已使用的基础贴图嵌入工程。V01 的相机和前后景保留在同一个 .blend 里，正式渲染分开计算近景层和远景层，云与光晕在外部合成。看运动请另选一个空缓存目录，把 `--proof` 改为 `--motion-proof`。若要重建全片 115 张静帧，在新的缓存目录重复试帧命令，去掉 `--shots V01,V02,V03,L01` 和 `--blend`。`sweep.py` 检查前三镜相机光心路径，`verify` 阶段单独核对齿间距和运输舰航线。
 
 ## 整片、声音与观景

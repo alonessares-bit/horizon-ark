@@ -33,6 +33,8 @@ $env:MERIDIAN = Join-Path $HOME "Overlook-Study"
 & $py -B -X utf8 sweep.py
 ```
 
+The grader writes a new `qa/shots.csv` inside the cache. The reference edit in the checkout stays untouched. Run `python ../timeline.py --check` after grading to verify the checkout.
+
 In `$env:MERIDIAN` inspect `qa/samples.jpg` for 20 graded frames, `cache` for the four editable scenes, and `qa` for camera and flight checks. Remove `--shots V01,V02,V03,L01` and `--blend` in a fresh cache for a 115-frame survey of the whole film. Swap `--proof` for `--motion-proof` to render every frame at a smaller size. Allow ample disk space for multilayer EXRs and intermediates.
 
 ## Full film, score and six panoramas

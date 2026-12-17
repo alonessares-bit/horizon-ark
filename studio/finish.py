@@ -96,7 +96,7 @@ class Lens:
 def sheet(folder):
     folder.mkdir(parents=True,exist_ok=True)
     with open(folder/'shots.csv','w',encoding='utf-8',newline='')as out:
-        w=csv.writer(out)
+        w=csv.writer(out, lineterminator='\n')
         w.writerow(['start','end','shot','frames','cue'])
         start=0
         for s in shots:
@@ -112,7 +112,8 @@ def process():
     p.add_argument('--flare',type=float,default=1.)
     p.add_argument('--no-fade',action='store_true')
     args=p.parse_args()
-    sheet(here.parent/'qa')
+    # Keep generated data separate from the signed-off edit in the checkout.
+    sheet(root/'qa')
     t=time.time();lens=Lens()
     folder=root/args.dst
     offset=0;paths=[]
