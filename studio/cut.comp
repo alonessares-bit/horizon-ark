@@ -1,0 +1,80 @@
+#version 430
+// Work on floating-point display-referred AgX plates. Keep black detail and the hue of luminous signs.
+layout(local_size_x=16,local_size_y=16) in;
+layout(rgba8,binding=0) writeonly uniform image2D result;
+uniform sampler2D plate,hot;
+uniform vec3 sun;
+uniform vec4 timing; // Luminous gain, chroma, toe in signal units, pace of the print curve
+uniform vec4 finish; // Haze, contrast recovery, falloff, fade
+uniform float mixlevel;
+uniform float flare;
+uniform int frame;
+float sat(float n){return clamp(n,0.,1.);}
+const vec3 l=vec3(.235,.685,.080);
+float Y(vec3 c){return dot(l,c);}
+float sq(float x){return x*x;}
+vec3 feather(sampler2D src,vec2 uv,float mip){
+    float r=exp2(mip)*.63;
+    vec2 off=vec2(.89,.39)*r/vec2(textureSize(src,0));
+    vec2 ot=vec2(.39,-.89)*r/vec2(textureSize(src,0));
+    return .25*(textureLod(src,uv+ot,mip).rgb+textureLod(src,uv-ot,mip).rgb+
+                 textureLod(src,uv+off,mip).rgb+textureLod(src,uv-off,mip).rgb);
+}
+float ghost(vec2 a,float r){
+    return (1.-smoothstep(.8,1.25,length(a)/r))*(.17+sq(sat(length(a)/r)));
+}
+vec3 glint(vec2 uv, vec2 aspect){
+    if(sun.z<.001)return vec3(0.);
+    vec2 d=(uv-sun.xy)*aspect;
+    vec2 shift=(sun.xy-.5)*aspect;
+    float r=length(d);
+    // Warm diffraction iris, a slight blue reflection of the coated element, and the natural falloff of veiling glare.
+    float a=atan(d.y,d.x);
+    float blade=pow(abs(cos(a*6.0+.39)),24.)*exp(-r*33.);
+    float streak=exp(-abs(d.y)*620.)*exp(-abs(d.x)*9.);
+    float bloom=.071*exp(-r*8.)+.247*exp(-r*36.)+.43*exp(-r*101.);
+    vec3 c=vec3(1.,.783,.523)*(blade*.153+bloom)+vec3(.71,.841,1.)*streak*.282;
+    float orbit=length(d+shift*1.58);
+    c+=ghost(d+shift*1.31,.023)*vec3(.097,.061,.033);
+    c+=ghost(d+shift*2.221,.037)*vec3(.021,.069,.072);
+    c+=ghost(d+shift*1.952,.093)*vec3(.029,.026,.013);
+    c+=vec3(.062,.071,.026)*exp(-sq((orbit-.196)*41.))*sat(dot(d+shift*1.58,shift)*17.);
+    c+=ghost(d+shift*.504,.014)*vec3(.031,.037,.034);
+    return c*sun.z*flare;
+}
+uint hash(uint x){
+    x^=x>>16;x*=0x7feb352du;x^=x>>15;x*=0x846ca68bu;return x^(x>>16);
+}
+void main(){
+    ivec2 px=ivec2(gl_GlobalInvocationID.xy),size=imageSize(result);
+    if(any(greaterThanEqual(px,size)))return;
+    vec2 uv=(vec2(px)+.5)/vec2(size);
+    vec3 src=texelFetch(plate,px,0).rgb;
+    float y=Y(src);
+    vec2 aspect=vec2(1.,float(size.y)/float(size.x));
+    float radial=length((uv-.5)*aspect);
+    // Soft toe, a cool lift, a restrained S curve. Keep all three channels on the same contrast pivot.
+    float yp=max((y-timing.z)/(1.-timing.z),0.);
+    float t=pow(yp,1./timing.x);
+    float target=t+timing.w*t*(1.-t)*(t-.303);
+    float satmod=smoothstep(.012,.166,y);
+    vec3 shade=(src-y)*mix(.752,1.,satmod)*timing.y;
+    vec3 c=vec3(target)+shade;
+    vec3 soft=feather(plate,uv,1.);
+    float detail=(y-Y(soft))*.178+(y-Y(feather(plate,uv,3.6)))*.078;
+    c+=clamp(detail,-.026,.046)*finish.y*(.48+.52*satmod);
+    float lift=1.-smoothstep(.0,.567,y);
+    c+=vec3(.0038,.0157,.0244)*lift*lift;
+    c+=vec3(.0005,.0035,.005)*(.56+.44*(1.-target));
+    c*=1.-finish.z*pow(radial/.574,2.62)*(.93-.44*target);
+    vec3 glare=feather(hot,uv,1.8)*.079+feather(hot,uv,3.53)*.125+feather(hot,uv,5.422)*.139+feather(hot,uv,6.75)*.086;
+    c+=glare*vec3(1.,.93,.842)*finish.x*(1.-.88*target);
+    c+=glint(uv,aspect);
+    // Soft roll-off above display white and below black. Noise smaller than one code value breaks up gradients.
+    c=vec3(1.)-mix(1.-c,.064*exp(-max(vec3(0),c-.936)/.064),step(.936,c));
+    c=mix(.022*exp(min(vec3(0),c-.022)/.022),c,step(.022,c));
+    c=mix(src,c,mixlevel);
+    uint seed=uint(frame)*91349u+uint(px.x)+uint(px.y)*3917u;
+    float noise=(float(hash(seed))*(1./4294967296.)+float(hash(seed+917153u))*(1./4294967296.)-1.)*.0041;
+    imageStore(result,px,vec4(clamp(c+noise,0.,1.)*finish.w,1.));
+}

@@ -1,0 +1,58 @@
+{
+  "shot": "V03",
+  "geometry": "visible rigid mesh, path of optical centre, linear segments at 1/8 frames; render instances and visible projections reviewed separately",
+  "steps": 285,
+  "gate_m": 6.0,
+  "meshes": 2509,
+  "moving": 19,
+  "BVHs": 69,
+  "swept_hits": [],
+  "nearest": [
+    {
+      "part": "The gold line • upper track",
+      "clearance_m": 58.72094,
+      "near_offset": 21.75
+    },
+    {
+      "part": "Upper circumnavigation and tide markers",
+      "clearance_m": 75.4584,
+      "near_offset": 21.375
+    },
+    {
+      "part": "Below the crossing • dispatch gallery",
+      "clearance_m": 105.22004,
+      "near_offset": 18.125
+    },
+    {
+      "part": "Arcology • 11502.028",
+      "clearance_m": 105.51801,
+      "near_offset": 11.625
+    },
+    {
+      "part": "Lantern speedway",
+      "clearance_m": 131.0066,
+      "near_offset": 11.75
+    },
+    {
+      "part": "South arcade • vaulted crossing",
+      "clearance_m": 155.31017,
+      "near_offset": 14.25
+    },
+    {
+      "part": "Arcology • 11495.011",
+      "clearance_m": 156.74081,
+      "near_offset": 5.375
+    },
+    {
+      "part": "Arcology • 11501.014",
+      "clearance_m": 163.61302,
+      "near_offset": 18.375
+    },
+    {
+      "part": "Arcology • 11492.001",
+      "clearance_m": 179.85998,
+      "near_offset": 35.25
+    }
+  ],
+  "passed": true
+}

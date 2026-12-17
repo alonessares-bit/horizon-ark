@@ -1,0 +1,81 @@
+{
+  "locations": {
+    "overlook": {
+      "samples": 112,
+      "width": 2880,
+      "options": "--sky .232 --density .000013 --strength 8.87 --sun=.827,-.626,.094 --exp -.334 --layers"
+    },
+    "station": {
+      "samples": 76,
+      "width": 1920,
+      "options": "--strength 10 --density .0034 --sky .44"
+    },
+    "capital": {
+      "samples": 77,
+      "width": 1920,
+      "options": "--strength 11 --density .00082 --sky .59"
+    },
+    "ebb": {
+      "samples": 96,
+      "width": 1920,
+      "options": "--sun 1,.074,.146 --strength 7.3 --sky .21 --density .0037 --exp -.31"
+    },
+    "basilica": {
+      "samples": 82,
+      "width": 1920,
+      "options": "--sun=-.031,-.978,.21 --strength 6.12 --density .000087 --sky .454 --exp -.273"
+    },
+    "portal": {
+      "samples": 64,
+      "width": 1920,
+      "options": "--density .00183 --sky .31 --strength 7.16 --sun=.99,-.53,.292 --exp -.56"
+    },
+    "atlas": {
+      "samples": 54,
+      "width": 1920,
+      "options": "--sun=.352,.243,.849 --strength 4.31 --density .0075 --sky .37 --exp -.21"
+    },
+    "market": {
+      "samples": 94,
+      "width": 1920,
+      "options": "--sun=.182,.919,.316 --strength .371 --density .00478 --sky .287 --exp -.293"
+    },
+    "flyby": {
+      "samples": 64,
+      "width": 1920,
+      "options": "--sun=-.31,.692,.278 --strength 8.77 --sky .347 --density .000227 --exp -.224"
+    },
+    "zenith": {
+      "samples": 71,
+      "width": 1920,
+      "options": "--density .000193 --sun=.131,-.91,.244 --strength 8.817 --sky .327 --exp -.421"
+    },
+    "orbit": {
+      "samples": 66,
+      "width": 1920,
+      "options": "--density 0 --sky .33 --strength 12.11 --sun=.854,.388,.306 --exp -.138"
+    },
+    "terminus": {
+      "samples": 91,
+      "width": 2880,
+      "options": "--sky .257 --density .000013 --strength 9.817 --sun=.913,-.199,.117 --exp -.229 --layers"
+    },
+    "dive": {
+      "samples": 121,
+      "width": 2880,
+      "options": "--sky .232 --density .000013 --strength 8.87 --sun=.827,-.626,.094 --exp -.296 --layers"
+    },
+    "underway": {
+      "samples": 128,
+      "width": 2880,
+      "options": "--sky .232 --density .000013 --strength 8.87 --sun=.827,-.626,.094 --exp -.296 --layers"
+    }
+  },
+  "samples": {
+    "L10": 72
+  },
+  "balcony": "--quality 6 --steps 440 --amount -.09 --altitude 2510 --sun=.827,-.626,.094 --exp -.334 --shader limb.comp --width 1920",
+  "atmosphere": "--quality 5 --steps 420 --amount -.082 --altitude 2510 --width 1920",
+  "crossing": "--quality 6 --steps 460 --amount -.111 --altitude 2510 --sun=.827,-.626,.094 --exp -.296 --shader skyline_south.comp --width 1920",
+  "street": "--quality 6 --steps 440 --amount -.09 --altitude 2510 --sun=.827,-.626,.094 --exp -.296 --shader skyline_south.comp --width 1920"
+}

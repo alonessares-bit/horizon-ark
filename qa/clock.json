@@ -1,0 +1,63 @@
+{
+  "method": "181 phases per pitch, 24 samples per flank segment, both directions. Radial gap for teeth only.",
+  "module_m": 0.026,
+  "count": [
+    54,
+    42,
+    28,
+    40,
+    23,
+    22,
+    25
+  ],
+  "joints": [
+    {
+      "pair": [
+        0,
+        1
+      ],
+      "distance_m": 1.2479999999999998,
+      "min_sampled_radial_gap_mm": 3.1465
+    },
+    {
+      "pair": [
+        1,
+        2
+      ],
+      "distance_m": 0.9099999999999999,
+      "min_sampled_radial_gap_mm": 2.9131
+    },
+    {
+      "pair": [
+        2,
+        3
+      ],
+      "distance_m": 0.884,
+      "min_sampled_radial_gap_mm": 2.9223
+    },
+    {
+      "pair": [
+        0,
+        4
+      ],
+      "distance_m": 1.001,
+      "min_sampled_radial_gap_mm": 2.7756
+    },
+    {
+      "pair": [
+        2,
+        5
+      ],
+      "distance_m": 0.6499999999999999,
+      "min_sampled_radial_gap_mm": 2.7174
+    },
+    {
+      "pair": [
+        5,
+        6
+      ],
+      "distance_m": 0.611,
+      "min_sampled_radial_gap_mm": 2.7554
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "shot": "L15",
+  "frame_range": [
+    178,
+    224
+  ],
+  "bounds": [
+    [
+      400.0479736328125,
+      -76.16353607177734,
+      212.43653869628906
+    ],
+    [
+      431.841552734375,
+      192.5424041748047,
+      256.413818359375
+    ]
+  ],
+  "clearance_m": 7.5,
+  "method": "Continuous translation with shutter margins. World box vs triangle bounds of solid objects. Pennant anchors are 125 m outside centre of corridor. Air and clouds excluded.",
+  "objects": 1599,
+  "candidates": 1,
+  "triangles": 25920,
+  "unresolved": []
+}

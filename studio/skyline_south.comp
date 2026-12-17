@@ -1,0 +1,272 @@
+#version 430
+// The scene and the depth channel are linear float passes from the same Cycles camera.
+// Coordinates in metres. Directional scattering in a 3D field locked to the planet.
+layout(local_size_x=8,local_size_y=8) in;
+layout(binding=1,rgba32f) uniform writeonly image2D frame;
+uniform sampler3D field;
+uniform sampler2D source;
+uniform mat3 camera;
+uniform vec3 eye;
+uniform vec3 sunlight;
+uniform float ratio;
+uniform float time_s;
+uniform float amount;
+uniform float height0;
+uniform float room;
+uniform int debug_mode;
+uniform int taps;
+uniform int walkSteps;
+uniform int level;
+const vec3 cold=vec3(.168,.317,.478);
+const vec3 hearth=vec3(1.,.521,.245);
+float sat(float f){return clamp(f,0.,1.);}
+float sq(float a){return a*a;}
+float hg(float g,float c){return (1.-g*g)/pow(max(1.+g*g-2.*g*c,.001),1.5);}
+float vnoise(vec3 p,int c){return textureLod(field,p,0.)[c];}
+vec4 field4(vec3 p){return textureLod(field,p,0.);}
+float jitter(ivec2 uv, int n){
+    uvec3 s=uvec3(uv,n);
+    s=s*1664525u+1013904223u;
+    s.x+=s.y*s.z;s.y+=s.z*s.x;s.z+=s.x*s.y;
+    s^=s>>16u;
+    s.x+=s.y*s.z;s.y+=s.z*s.x;s.z+=s.x*s.y;
+    return float(s.x)*(1./4294967296.);
+}
+vec2 profiles(vec3 pos){
+    float r=length(pos.xy-vec2(2194,-166));
+    float outwards=smoothstep(6480.,9180.,r);
+    float band=mix(792.,height0,outwards)+128.*sin(dot(pos.xy,vec2(.00084,.00051)));
+    float wide=mix(723.,1002.,outwards);
+    // Lower and sparser in the central basin, soft turbulence around the rim.
+    float layer=(pos.z-band)/wide;
+    float tide=smoothstep(2150.,5800.,r)*smoothstep(-.776,.42,sin(dot(pos.xy,vec2(-.000551,.001017))+2.23));
+    float cover=mix(-.082+.134*tide,.126,outwards);
+    cover+=.141*smoothstep(.35,.78,field4(vec3(pos.xy*.000051, .711)).g)*smoothstep(2790.,6230.,r);
+    cover+=.211*(1.-smoothstep(641.,3358.,length(pos.xy-vec2(3298,3374))));
+    cover+=.069*smoothstep(14618.,22108.,r);
+    cover+=.273*smoothstep(19500.,26000.,-pos.y)*smoothstep(9000.,13011.,pos.x);
+    cover-=.181*(1.-smoothstep(1065.,3459.,r));
+    cover+=.204*(1.-smoothstep(1300.,5338.,length(pos.xy-vec2(-6614,-6042))));
+    return vec2(layer,cover);
+}
+float sigma(vec3 pos,bool full){
+    vec2 l=profiles(pos);
+    if(abs(l.x)>1.34)return 0.;
+    vec3 g=pos-vec3(23.86*time_s,9.4*time_s,2.91*time_s);
+    vec3 p=g*vec3(.000079,.000121,.000204)+vec3(.746,.215,.254);
+    vec4 low=field4(p);
+    float z=l.x+.27*(low.z-.473);
+    // The lee of the west gate breaks the cloud sheet. Keep the far rim in the same cloud bank.
+    float lee=1.-smoothstep(1250.,5600.,length((pos.xy-vec2(-5260,-2010))*vec2(1.14,.93)));
+    float f=-.291*z*z-.062*abs(z)+l.y+amount-.213*lee;
+    vec4 n=field4(p*2.933+.123);
+    float base=.73*low.r+.128*low.g+.143*(n.g+.03)+.25*(n.r-.5)+f;
+    if(base<.388)return 0.;
+    vec4 d=field4((p.yxz+vec3(n.gr,n.a)*.003)*8.817);
+    float rim=.132*(d.g-.47)+.079*(d.r-.49);
+    if(full){
+        vec4 a=field4(p.zxy*23.61+n.g*.028);
+        rim+=.072*(a.g-.49)+.069*(a.r-.487)+.061*(vnoise(74.*p+d.g*.064,1)-.481);
+    }
+    float b=base+rim;
+    return (.0008+.0106*smoothstep(.498,.754,b))*smoothstep(.492,.611,b);
+}
+const vec3 sunset=vec3(1.,.562,.191);
+float nightfall(vec3 p,vec3 ld,float curve){
+    float optical=0.;
+    float l=31.;
+    for(int i=0;i<9;i++){
+        vec3 x=p+ld*(l*(1.+.05*curve));
+        optical+=sigma(x,false)*l*.691;
+        l=l*1.756;
+    }
+    return optical;
+}
+vec3 clight(vec3 p,vec3 ld,float phase,float x,float mu){
+    float od=nightfall(p,ld,x);
+    float multiple=exp(-od*.109);
+    float h=sat(.5+.51*profiles(p).x);
+    float ambient=.059+.181*h;
+    vec3 sky=vec3(.19,.286,.456)*ambient*(1.+multiple);
+    float sun=exp(-od)*(.381+.619*(1.-exp(-max(.0,od+.161)*2.9)))+.19*exp(-.361*od)+.082*multiple;
+    vec3 direct=(.193+.796*phase)*sun*sunset;
+    vec3 lighting=sky*.821+direct+vec3(.033,.045,.071)*multiple;
+    return lighting;
+}
+vec3 airlight(vec3 d,float mu,float t){
+    vec3 light=mix(vec3(.076,.116,.185),vec3(.183,.326,.424),smoothstep(12683.,37000.,t));
+    light+=pow(max(mu,0.),5.5)*vec3(.597,.314,.106);
+    light+=pow(max(mu,0.),39.)*vec3(2.86,1.062,.212);
+    return light;
+}
+float fog(vec3 d,float t,float z){
+    float thick=smoothstep(20100.,38600.,t);
+    float k=1.-exp(-t*.00000957);
+    float aerial=exp(-max(z-2660.,0.)*.000339);
+    return sat((k*.597+thick*.683)*aerial)*(1.-.461*smoothstep(.39,.91,-d.z));
+}
+vec3 scene(vec4 inP,vec3 d,float dist,float mu){
+    vec3 ray=inP.rgb;
+    vec3 p=eye+d*dist;
+    if(dist<74.)return ray*vec3(.89,.883,.884);
+    if(dist<27600.){
+        vec3 bluish=vec3(.531,.713,.816);
+        ray*=mix(vec3(.481,.612,.715),vec3(1.611,.791,.345),smoothstep(.19,1.13,ray.r));
+        if(p.z<2250.)ray+=pow(exp(-abs(length(p.xy-vec2(2194,-166))-8381.)*.00087),1.34)*vec3(.032,.013,.002);
+        float m=nightfall(p+vec3(0,0,197.),sunlight,.5);
+        ray*=.596+.404*exp(-.45*m);
+        ray+=vec3(.0012,.0026,.0046);
+    }
+
+    // The orbital object and the sky can be seen through a finite scattering layer.
+    float u=(eye.z+dist*d.z);
+    float k=fog(d,dist,u);
+    k+=.35*(1.-k)*(1.-smoothstep(1026.,5200.,eye.z))*(1.-exp(-dist*.000149));
+    k=min(k,.994);
+    float g=abs(d.z+.084);
+    float w=1.-smoothstep(.018,.235,g);
+    float limb=exp(-g*11.19);
+    float halo=clamp( .51*w+.29*limb,0.,.79);
+    if(d.z<-.058 && dist>35400.)halo=mix(halo,1.,smoothstep(.058,.129,-d.z));
+    if(dist>36500. && dist<81000. && d.z>.041){
+        float nu=dot(d,normalize(vec3(47400,13700,17480)-eye));
+        float a=smoothstep(.958,.992,nu);
+        vec3 hot=vec3(1.,.362,.088)*(a*.016+smoothstep(.982,.999,nu)*.018);
+        ray=ray*vec3(.768,.857,.798)+hot;
+    }
+    if(dist>23500. && dist<46500. && p.y < -18000.)halo=.036+.93*(1.-smoothstep(2450.,6870.,p.z));
+    if(dist>105000.){
+        ray*=vec3(.727,.847,.712);
+        float twi=1.-smoothstep(-.01,.103,d.z);
+        ray=mix(ray,airlight(d,mu,dist)*.789,twi);
+    }
+    float f=smoothstep(23297.,35097.,dist);
+    if(dist>23600.)k=mix(k,halo,f);
+    if(dist>29600.)ray*=mix(vec3(.937,.98,.941),vec3(.648,.757,.88),smoothstep(.051,.509,g));
+    // At the outer edge of the modeled ocean the optical path is over 80 km.
+    // Match the haze on the last strip of seawater to the sky beyond it.
+    k=mix(k,1.,smoothstep(47200.,76000.,dist)*smoothstep(.009,.079,-d.z));
+    if(dist>21600. && p.y>20960. && p.x>48700. && p.z>2483. && distance(p.xy,vec2(57740,28860))<14500.)k=.068+.801*(1.-smoothstep(2357.,19100.,p.z));
+    float loweye=1.-smoothstep(700.,2600.,eye.z);
+    float distant_air=(1.-exp(-dist*.000146))*(.154+.145*loweye);
+    k=mix(k,1.,distant_air*(.99-.54*smoothstep(.1,.73,d.z)));
+    vec3 atm=mix(ray,airlight(d,mu,dist),clamp(k,0.,1.));
+    if(dist>20800.){
+        // A bank of lenticular haze in front of the distant sphere. Its density follows
+        // the view ray through a broad annulus with turbulent, layered edges.
+        vec3 cloud=vec3(d.xy*.246,.317+d.z*1.763)+vec3(-.00165*time_s,0.,0.);
+        float m=field4(cloud*.63).g;
+        float cirrus=.44*field4(cloud).g+.26*field4(cloud*2.274).g+.19*field4(cloud*6.21).r+.11*field4(cloud*18.2).r;
+        float band=exp(-sq((d.z-.012)*10.6));
+        float t=smoothstep(.392,.671,cirrus+.084*(m-.5))*band*smoothstep(20400.,41800.,dist);
+        atm=mix(atm,airlight(d,mu,dist)*(.88+.45*(m-.5)),t*.28);
+        atm+=vec3(1.,.654,.271)*pow(max(mu,0.),57.)*.23*smoothstep(28640.,88000.,dist);
+    }
+    if(dist>13500.){
+        float haloDisk=length(d-sunlight);
+        if(dist>88200.)atm+=vec3(1.,.89,.681)*exp(-sq(haloDisk*98.))*21.31;
+        // Warm gas from the corridor and a cold ion trace on the machine limb.
+        vec3 bore=vec3(47400.,13700.,17480.)-eye;
+        float theta=length(cross(d,normalize(bore)));
+        float rim=abs(theta-20700./length(bore));
+        float face=1.-smoothstep(.26,.337,theta);
+        atm+=vec3(.041,.11,.157)*exp(-262.*rim)*smoothstep(.027,.30,d.z);
+        float turn=dot(normalize(bore),sunlight);
+        float beam=length(d-sunlight);
+        if(turn>.96){
+            atm+=vec3(1.07,.405,.081)*face*(.39*exp(-beam*28.)+.06*exp(-beam*9.))
+                 *smoothstep(23200.,38550.,dist);
+            if(dist>82900.)atm+=vec3(1.,.396,.087)*face*exp(-beam*24.)*1.87;
+        }
+    }
+    return atm;
+}
+vec4 integrate(vec3 d,float tEnd,float seed,float mu,vec3 base){
+    // Intersect rays with the weather volume in both directions. Views from inside
+    // the basin see the underside of the eddies and their shadows on the wall.
+    float dz=(abs(d.z)<.000001)?.000001:d.z;
+    float t0=(4336.-eye.z)/dz;
+    float t1=(-76.-eye.z)/dz;
+    float a=max(0.,min(t0,t1));
+    float b=min(min(tEnd,63200.),max(t0,t1));
+    if(b<=a)return vec4(base,0.);
+    float span=b-a;
+    float maxDs=max(span/float(walkSteps),min(16.,.0041*b));
+    float w=hg(.68,mu)*.245+hg(-.27,mu)*.22+hg(.21,mu)*.535;
+    vec3 sum=vec3(0);
+    float trans=1.;
+    float t=a+seed*maxDs;
+    int total=0;
+    for(int i=0;i<720;i++){
+        if(t>=b||trans<.0021||i>=walkSteps)break;
+        vec3 p=eye+d*t;
+        float q=sigma(p,true);
+        if(q>.0000001){
+            float atten=exp(-q*maxDs);
+            vec3 inscatter=clight(p,sunlight,w,seed,mu);
+            if(debug_mode==6)inscatter=vec3(nightfall(p,sunlight,seed)*.21);
+            float k=fog(d,t,p.z)*.638;
+            k=mix(k,1.,smoothstep(25461.,61611.,t));
+            sum+=trans*(1.-atten)*mix(inscatter,airlight(d,mu,t),k);
+            trans*=atten;
+            total++;
+        }
+        t+=maxDs;
+    }
+    if(debug_mode==4)return vec4(float(total)/93.,0.,.23,1.);
+    if(debug_mode==5)return vec4(vec3(1.-trans),1.);
+    return vec4(sum+base*trans,1.-trans);
+}
+void main(){
+    ivec2 px=ivec2(gl_GlobalInvocationID.xy);
+    ivec2 size=imageSize(frame);
+    if(any(greaterThanEqual(px,size)))return;
+    vec4 inP=texelFetch(source,px,0);
+    vec2 st=(vec2(px)+.5-vec2(size)*.5)/float(size.x);
+    vec3 ray=camera*vec3(st.x*ratio,-st.y*ratio,1.);
+    float dist=min(150000.,inP.a*length(ray));
+    vec3 d=normalize(ray);
+    float mu=clamp(dot(d,sunlight),-.99999,.99999);
+    // A single Cycles Z sample does not describe a subpixel moving edge. Recover
+    // two coherent groups of depths and integrate each optical path separately.
+    // Average radiance, never interpolate an imaginary occluder into the open air.
+    float fwd=length(ray);
+    float nearD=dist,farD=dist;
+    for(int y=-2;y<=2;y++)for(int x=-2;x<=2;x++){
+        float z=min(150000.,texelFetch(source,clamp(px+ivec2(x,y),ivec2(0),size-1),0).a*fwd);
+        nearD=min(nearD,z);farD=max(farD,z);
+    }
+    vec2 path=vec2(dist);
+    float beyond=0.;
+    if(farD-nearD>max(863.,nearD*.209)){
+        float saddle=sqrt(nearD*farD);
+        vec2 depthSum=vec2(0.),wt=vec2(0.);
+        for(int y=-3;y<=3;y++)for(int x=-3;x<=3;x++){
+            vec4 g=texelFetch(source,clamp(px+ivec2(x,y),ivec2(0),size-1),0);
+            float z=min(150000.,g.a*fwd);
+            float radius=dot(vec2(x,y),vec2(x,y));
+            float w=exp(-.208*radius);
+            float split=step(saddle,z);
+            vec2 weights=vec2(1.-split,split)*w;
+            depthSum+=weights*z;
+            wt+=weights;
+        }
+        path=depthSum/max(wt,vec2(.00001));
+        beyond=wt.y/(wt.x+wt.y);
+    }
+    vec3 s=scene(inP,d,path.x,mu);
+    vec3 s2=beyond>.001 ? scene(inP,d,path.y,mu) : s;
+    vec3 finalColor=vec3(0.);
+    float rnd=jitter(px,940);
+    for(int i=0;i<taps;i++){
+        float v=(float(i)+rnd)/float(taps);
+        vec3 col=integrate(d,path.x,v,mu,s).rgb;
+        if(beyond>.001)col=mix(col,integrate(d,path.y,v,mu,s2).rgb,beyond);
+        finalColor+=col;
+    }
+    finalColor/=float(taps);
+    if(debug_mode==1)finalColor=vec3(dist/60000.);
+    if(debug_mode==2)finalColor=inP.rgb;
+    if(debug_mode==3)finalColor=s;
+    imageStore(frame,px,vec4(max(vec3(0.),finalColor),1.));
+}

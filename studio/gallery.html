@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1217">
+<meta name="color-scheme" content="dark">
+<title>穹港 · 子午线　高空站台 / Overlook</title>
+<style>
+:root{--gold:#f0ce90;--ink:#fff6e5;--lx:clamp(22px,3.3vw,74px);--ly:clamp(20px,4.1vh,64px);--serif:'Baskerville','Garamond','Georgia','Times New Roman','STSong','Songti SC',SimSun,serif;--ui:'Segoe UI','Microsoft YaHei',system-ui,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#0b1217;overflow:hidden;color:var(--ink);font:14px var(--ui);user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+canvas,#veil,main,.nojs{position:fixed;inset:0;display:block;width:100%;height:100%}
+canvas{touch-action:none;cursor:grab;outline:none}canvas:active{cursor:grabbing}
+#veil{background:#091119;pointer-events:none;opacity:0;transition:opacity .29s;z-index:1}
+#veil.shade{opacity:1}
+main{pointer-events:none;opacity:1;transition:opacity .4s;z-index:2;background:linear-gradient(180deg,rgba(2,8,10,.53),transparent 19%,transparent 67%,rgba(5,9,11,.075) 74%,rgba(4,8,10,.69) 100%);text-shadow:0 2px 7px #0009}
+main button{pointer-events:auto}
+main.clean,body.dragging main{opacity:0}
+main.clean button{pointer-events:none}
+h1,h2,p{margin:0;font-weight:400}
+button{position:relative;appearance:none;margin:0;cursor:pointer;background:none;border:0;padding:0;font:inherit;color:inherit;line-height:1.15;transition:color .23s,opacity .23s;display:inline-flex;align-items:center;justify-content:center;text-shadow:inherit}
+button:hover,[aria-pressed=true],button:focus-visible{color:var(--gold)}button:focus-visible{outline:1px solid #eed4a7;outline-offset:4px;border-radius:4px}
+button[disabled]{cursor:default}
+button span.tt{opacity:0;position:absolute;white-space:nowrap;font-size:12px;letter-spacing:.08em;font-weight:400;top:46px;left:50%;transform:translateX(-50%);pointer-events:none;transition:opacity .2s;color:var(--ink);padding:5px 8px;background:#081217ae;border-radius:4px}
+button:hover span.tt,button:focus-visible span.tt{opacity:1}
+svg{flex:none;fill:none;stroke:currentColor;stroke-width:1.42;stroke-linecap:round;stroke-linejoin:round;width:22px;height:22px;filter:drop-shadow(0 2px 4px #0004)}
+header,footer,.titles,.toolbar,.art,.eyebrow,nav,.sight,.nudge,.panel{display:flex;align-items:center}
+header,footer{position:absolute;left:max(env(safe-area-inset-left),var(--lx));right:max(env(safe-area-inset-right),var(--lx));justify-content:space-between}
+header{top:max(env(safe-area-inset-top),var(--ly))}
+.art{gap:14px}
+.art svg{height:46px;width:46px;color:var(--gold);stroke-width:.96}
+h1{font:21px var(--serif);letter-spacing:.217em}
+.art p{font:12.5px var(--serif);letter-spacing:.395em;color:var(--gold);margin-top:2px}
+.toolbar{gap:6px}
+.toolbar button{width:38px;height:38px}
+.toolbar button:last-child span{left:auto;right:0;transform:none}
+#sound svg{width:24px;stroke-width:1.5}
+#sound i{position:absolute;display:block;width:26px;height:1.5px;transform:rotate(-40deg);background:currentColor;box-shadow:0 0 0 1px #141d255c;transition:opacity .3s}
+#sound[aria-pressed=true] i{opacity:0}
+#sound[aria-pressed=true] path{animation:level 1.21s ease-in-out infinite alternate;transform-origin:50% 50%}
+#sound path:nth-child(even){animation-delay:-.72s}#sound path:nth-child(3n){animation-delay:-1.09s}
+@keyframes level{0%{transform:scaleY(.48)}47%{transform:scaleY(1)}100%{transform:scaleY(.63)}}
+footer{bottom:max(env(safe-area-inset-bottom),var(--ly));align-items:end}
+.titles{flex-direction:column;align-items:flex-start;gap:12px;min-width:202px}
+h2{font:clamp(31px,2.98vw,54px)/1.08 var(--serif);letter-spacing:.15em}
+.eyebrow{font:13.5px var(--serif);gap:12px;color:var(--gold);letter-spacing:.168em}
+.eyebrow b{font-size:14px;font-weight:400;font-variant-numeric:tabular-nums}
+.line{display:block;width:34px;height:1px;background:linear-gradient(90deg,var(--gold),#e6c48a77);margin-right:4px}
+.eyebrow .line:after{content:"";width:4px;height:4px;transform:translate(32px,-1.54px) rotate(45deg);display:block;background:var(--gold)}
+nav{position:absolute;left:50%;transform:translate(-50%,5px);gap:0;justify-content:center;align-items:flex-end}
+nav button{font:14px var(--serif);letter-spacing:.088em;white-space:nowrap;flex-direction:column;gap:12px;width:clamp(77px,7.21vw,141px);height:55px;color:#f5eedce8}
+nav button svg{width:18px;height:18px;stroke-width:1.6;overflow:visible;transition:transform .26s}
+nav button:before,nav button:after{content:"";position:absolute;top:12.75px;height:1px;background:linear-gradient(90deg,#ecd8b08c,#ecd8b044);width:calc(50% - 13px)}
+nav button:before{left:0}nav button:after{right:0;transform:rotate(180deg)}nav button:first-child:before,nav button:last-child:after{display:none}
+nav .node{fill:currentColor;stroke:none}
+nav .halo{opacity:0;transition:opacity .35s}nav button[aria-current=true] .halo{opacity:1}
+nav button[aria-current=true]{color:var(--gold)}
+nav button[aria-current=true] svg{transform:rotate(45deg)}
+.sight{min-width:190px;justify-content:flex-end;gap:3px;align-items:center}
+.sight svg{width:19px}
+#focus{gap:9px;padding:12px 10px;border-top:1px solid #f3d69a63;border-bottom:1px solid #f3d69a63;font-size:13px;letter-spacing:.123em;min-width:127px}
+#focus span.tt,.sight .zoom span.tt{top:auto;bottom:53px}
+#focus svg{color:var(--gold)}
+.zoom{height:40px;width:34px}
+#hint,#note{position:absolute;left:50%;transform:translateX(-50%);text-align:center;letter-spacing:.145em;white-space:nowrap;transition:opacity .53s;font-size:12px;color:#fff8ede8}
+#hint{bottom:calc(var(--ly) + 85px);text-shadow:0 2px 4px #000,0 0 15px #000,0 1px 3px #000}
+#note{top:2.5%;background:#0b131bbb;padding:10px 18px;border-radius:99px;opacity:0}
+#loader{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:var(--gold);font:16px var(--serif);letter-spacing:.22em;white-space:nowrap}
+#loader:before{content:'';display:block;margin:0 auto 20px;width:27px;height:27px;border:1px solid;border-bottom-color:#ffffff36;border-radius:50%;animation:spin 1.5s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#loader:empty{display:none}
+#reveal{z-index:5;position:absolute;right:max(env(safe-area-inset-right),var(--lx));top:max(env(safe-area-inset-top),var(--ly));width:38px;height:38px;opacity:0;pointer-events:none;transition:opacity .29s}
+main.clean+#reveal{pointer-events:auto;opacity:0}
+main.clean+#reveal:hover,main.clean+#reveal:focus-visible{opacity:1}
+.nojs{z-index:8;height:auto;width:auto;padding:12vh 12vw;font-size:18px;background:#101922;line-height:1.9}
+[hidden]{display:none!important}
+@media(max-width:890px) or (max-aspect-ratio:6/5){
+:root{--ly:clamp(14px,3.2vh,32px);--lx:clamp(17px,4vw,38px)}
+footer{padding-bottom:77px}
+nav{width:100%;bottom:2px}
+nav button{width:16.6%;font-size:13px;gap:11px}
+.art{gap:8px}.art svg{width:39px;height:39px}
+h1{font-size:17px}.art p{font-size:11px}
+.toolbar{gap:0}.toolbar button{width:35px}
+.titles{min-width:0;gap:8px}
+.eyebrow{font-size:11px;gap:8px}.line{width:17px}.eyebrow .line:after{transform:translate(16px,-1.6px) rotate(45deg)}
+.sight{min-width:0}
+#focus{min-width:109px;font-size:12px}
+#hint{bottom:calc(var(--ly) + 166px);font-size:11px}
+#note{top:14%}
+}
+@media(max-width:570px){
+ .zoom{display:none}
+ h2{font-size:27px}.art svg{width:31px;height:31px}
+ .art{gap:6px}h1{font-size:14px}.art p{font-size:10px;letter-spacing:.2em}
+ .toolbar button{width:31px}.toolbar svg{width:19px}
+ nav button{width:20%;font-size:12px}
+ .eyebrow{font-size:10px}.eyebrow b{font-size:12px}
+ #hint{font-size:11px;letter-spacing:.064em}#focus{padding:10px 5px}
+}
+@media(max-height:500px) and (min-aspect-ratio:7/5){
+ :root{--ly:13px;--lx:17px}
+ .art svg{width:26px;height:26px}.art p,.zoom,#hint{display:none}
+ header{top:9px}.sight{min-width:0}.titles{min-width:0;gap:4px}
+ footer{padding-bottom:0}.eyebrow{font-size:10px;gap:6px}h2{font-size:22px}
+ nav{width:auto;bottom:-4px;transform:translateX(-50%)}
+ nav button{font-size:11px;width:clamp(46px,8vw,70px);height:48px;gap:7px}
+ nav button:before,nav button:after{top:13.5px}
+ #focus{font-size:11px;min-width:0;padding:8px 4px}.toolbar svg{width:18px}
+}
+@media(max-width:352px){
+ :root{--lx:12px}
+ .toolbar button{width:27px}.art svg{width:24px;height:24px}h1{font-size:13px;letter-spacing:.16em}
+ .art p{font-size:9px}.art{gap:5px}
+ h2{font-size:24px}.eyebrow{letter-spacing:.08em}
+ #focus{min-width:99px;letter-spacing:.066em}
+ #hint{font-size:10px;letter-spacing:0}
+}
+@media(hover:none){button span.tt{display:none}}
+@media(prefers-reduced-motion:reduce){*,*:after,*:before{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<canvas id="scene" tabindex="0" aria-label="穹港全景。拖动环视，双指或滚轮缩放。数字键换站，空格看细节，V 回正，H 隐藏界面。"></canvas>
+<div id="veil" class="shade"><div id="loader" role="status">进站中</div></div>
+<main id="ui">
+<header>
+<div class="art">
+<svg viewBox="-25 -25 50 50" aria-hidden="true"><circle r="19"/><circle r="16.5" stroke-dasharray=".2 2.3918"/><ellipse rx="9" ry="16" transform="rotate(27)"/><ellipse rx="21.8" ry="6.2" transform="rotate(-29)"/><path d="M-11 21L11 -21M-14 -7L14 7"/><circle cx="10.8" cy="-20.6" r="1.9" fill="currentColor"/></svg>
+<div><h1>MERIDIAN</h1><p>穹港 · 子午线</p></div>
+</div>
+<div class="toolbar">
+<button id="reset" aria-label="回正视角 V"><svg viewBox="0 0 24 24"><path d="M9 4A8.5 8.5 0 1 0 17 5L14 4M14 4L16 1M14 4L16 7"/><circle cx="12" cy="12" r="2.7"/></svg><span class="tt">回正 V</span></button>
+<button id="sweep" aria-label="自动环视 G" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 10v-5q8 4 16 0v5M2 12q-3 6 10 6t10-6M9 15l3 3-3 3"/></svg><span class="tt">环视 G</span></button>
+<button id="sound" aria-label="配乐 B" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 10v4"/><path d="M6 6v12"/><path d="M10 3v18"/><path d="M14 7v10"/><path d="M18 5v14"/><path d="M22 9v6"/></svg><i></i><span class="tt">配乐 B</span></button>
+<button id="screen" aria-label="全屏 F"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg><span class="tt">全屏 F</span></button>
+<button id="clear" aria-label="隐藏界面 H"><svg viewBox="0 0 24 24"><path d="M3 4l18 16M5 7Q3 8 1.5 12Q7 21 16 17.5M9 6q8-2 13.5 6L20 15"/><path d="M8.8 11.3a3 3 0 0 0 4.1 3.7"/></svg><span class="tt">隐藏 H</span></button>
+</div></header>
+<div id="hint"></div><div id="note" role="status"></div>
+<footer>
+<div class="titles" aria-live="polite">
+<div class="eyebrow"><b id="n">01</b><span class="line"></span><span id="en">OVERLOOK</span></div>
+<h2 id="title">云端站台</h2>
+</div>
+<nav id="line" aria-label="切换观景点"></nav>
+<div class="sight">
+<button class="zoom" id="out" aria-label="拉远"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg><span class="tt">拉远</span></button>
+<button class="zoom" id="in" aria-label="拉近"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg><span class="tt">拉近</span></button>
+<button id="focus" aria-label="切换取景 空格"><svg viewBox="0 0 24 24"><path d="M3 8V4h5M16 4h5v4M21 16v4h-5M3 16v4h5"/><circle cx="12" cy="12" r="3.5"/></svg><span id="cue"></span><span class="tt">切换取景 空格</span></button>
+</div></footer>
+</main>
+<button id="reveal" aria-label="显示界面 H"><svg viewBox="0 0 24 24"><path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3.5"/></svg></button>
+<noscript><div class="nojs">全景需要浏览器启用 JavaScript。</div></noscript>
+<div id="fail" class="nojs" role="alert" hidden></div>
+<script>
+'use strict'
+const photos=/*@PANOS@*/[]
+const music=/*@MUSIC@*/""
+const $=x=>document.getElementById(x)
+const stations=[
+ ['云端站台','OVERLOOK','站台',[[-1.15,-3.49,102.33,'天际方舟'],[13.54,-25.48,59.7,'云下环城'],[-17.1,11.7,63,'方舟极口'],[180,15.2,81.8,'候车亭']]],
+ ['十七码头','PIER XVII','钟厅',[[-3,17,86,'钟厅'],[-1,21.2,38,'天文钟'],[-94,14,90,'行李房'],[175,12,78,'冬园入口']]],
+ ['退潮餐厅','THE EBB','餐厅',[[16,-16,98,'双人席'],[24,-48,56,'十七席'],[-51,9,72,'吧台星仪'],[27,23,84,'扇窗']]],
+ ['星图馆','ATLAS','书馆',[[0,-16,91,'阅览桌'],[-4,-33,45,'纸鹤'],[4,16,84,'环形书墙'],[9,76,89,'采光穹顶']]],
+ ['花汐街角','SOUTH QUAY','市集',[[4,6,86,'街角'],[-3,-3,48,'花车'],[39,3,55,'末班电车'],[94,5,78,'沿街廊灯']]],
+ ['观星台','THE CROWN','穹顶',[[-6,10.3,94,'方舟'],[-4.7,14,67,'极口'],[84,20,100,'蓝穹顶'],[-108,-6,75,'望远镜']]]
+]
+const warn=msg=>{$('fail').hidden=false;$('fail').textContent=msg}
+const canvas=$('scene'),ui=$('ui')
+const pi=Math.PI,rad=pi/180
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x))
+const ease=t=>t*t*(3-2*t)
+const dist=d=>d-360*Math.round(d/360)
+const touch=matchMedia('(pointer:coarse)').matches
+const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches
+const symbol='<svg aria-hidden="true" viewBox="0 0 28 28"><rect class="halo" x="4" y="4" width="20" height="20"/><circle class="node" cx="14" cy="14" r="4"/></svg>'
+let buttons=[]
+const initial=clamp(parseInt(location.hash.slice(1),10)||1,1,stations.length)-1
+let idx=-1,sub=0,ang=0,tilt=0,gate=80,pivot=null,spin=false,spinTime=0,gl,pg,tex,uniforms,daylight,dirty=true,drag=new Map(),start=null,cacheReady=false,busy=false,que=-1,time=performance.now(),keys=new Set(),pressGain=1
+const track=new Audio()
+track.preload='none';track.src=music;track.loop=true;track.volume=.66
+let timer=0
+function note(t){clearTimeout(timer);$('note').textContent=t;$('note').style.opacity=1;timer=setTimeout(()=>$('note').style.opacity=0,1500)}
+function turnOn(){
+ gl=canvas.getContext('webgl2',{alpha:false,antialias:false,depth:false,premultipliedAlpha:false,powerPreference:'high-performance'})
+ if(!gl)throw new Error('WebGL 2 不可用。请在支持硬件加速的 Chrome 或 Edge 中打开全景。')
+ const build=(type,src)=>{
+   const s=gl.createShader(type)
+   gl.shaderSource(s,src);gl.compileShader(s)
+   if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s))
+   gl.attachShader(pg,s);gl.deleteShader(s)
+ }
+ pg=gl.createProgram()
+ build(gl.VERTEX_SHADER,`#version 300 es
+ precision highp float;
+ out vec2 screen;
+ void main(){
+  vec2 p = vec2(float((gl_VertexID << 1) & 2),float(gl_VertexID & 2));
+  screen=p*2.-1.;
+  gl_Position=vec4(screen,0.,1.);
+ }`)
+ build(gl.FRAGMENT_SHADER,`#version 300 es
+ precision highp float;
+ in vec2 screen;
+ out vec4 color;
+ uniform vec4 camera;
+ uniform sampler2D interior;
+ uniform bool skyDeck;
+ const float invPi=.3183098861837907;
+ void main(){
+  vec2 p=screen * camera.zw;
+  vec2 yaw=vec2(sin(camera.x),cos(camera.x));
+  vec2 pitch=vec2(sin(camera.y),cos(camera.y));
+  vec3 dir=normalize(vec3(yaw,pitch.x)*vec3(pitch.y,pitch.y,1.)+
+    vec3(yaw.y,-yaw.x,0.)*p.x+vec3(-yaw*pitch.x,pitch.y)*p.y);
+  vec2 uv=.5+vec2(.5*atan(dir.x,dir.y),-asin(clamp(dir.z,-1.,1.)))*invPi;
+  vec2 dx=dFdx(uv),dy=dFdy(uv);
+  dx.x-=round(dx.x);
+  dy.x-=round(dy.x);
+  vec3 c=textureGrad(interior,uv,dx*.84,dy*.84).rgb;
+  // Diffraction follows the screened solar position on this platform only.
+  if(skyDeck){
+    vec3 sun=vec3(.52558466,.84593989,.09025782);
+    float dep=dot(sun,vec3(yaw*pitch.y,pitch.x));
+    if(dep>.125){
+      vec2 q=vec2(dot(sun,vec3(yaw.y,-yaw.x,0.)),dot(sun,vec3(-yaw*pitch.x,pitch.y)))/dep;
+      vec2 u=p-q;
+      float fade=1.-smoothstep(.86,1.19,max(abs(q.x/camera.z),abs(q.y/camera.w)));
+      float r=length(u);
+      float theta=atan(u.y,u.x);
+      float star=pow(abs(cos(theta*5.0)),34.)*exp(-r*17.)*.33;
+      float glint=exp(-abs(u.y)*291.)*exp(-abs(u.x)*4.7)*.44;
+      float veil=exp(-r*9.)*.17;
+      vec3 shine=vec3(1.,.815,.486)*(star+glint+veil);
+      float ghost=length(p-.45*q);
+      shine+=vec3(.941,.584,.33)*.053*(1.-smoothstep(.048,.077,ghost));
+      c=mix(c,1.-(1.-c)*exp(-shine*2.37),fade);
+    }
+  }
+  float falloff=1.-.037*pow(dot(screen,screen),1.54);
+  color=vec4(c*falloff,1.);
+ }`)
+ gl.linkProgram(pg)
+ if(!gl.getProgramParameter(pg,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(pg))
+ gl.useProgram(pg)
+ uniforms=gl.getUniformLocation(pg,'camera')
+ daylight=gl.getUniformLocation(pg,'skyDeck')
+ gl.uniform1i(gl.getUniformLocation(pg,'interior'),0)
+ gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false)
+ tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex)
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT)
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE)
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR)
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR)
+ let aa=gl.getExtension('EXT_texture_filter_anisotropic')
+ if(aa)gl.texParameterf(gl.TEXTURE_2D,aa.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(6,gl.getParameter(aa.MAX_TEXTURE_MAX_ANISOTROPY_EXT)))
+ resize()
+}
+function resize(){
+ let dpi=Math.min(devicePixelRatio,2.45,4200/Math.max(innerWidth,innerHeight))
+ canvas.width=Math.round(innerWidth*dpi)
+ canvas.height=Math.round(innerHeight*dpi)
+ gl.viewport(0,0,canvas.width,canvas.height)
+ dirty=true
+}
+const aspect=()=>canvas.width/canvas.height
+function fov(){
+ let f=Math.tan(.5*gate*rad)
+ // Keep a floor on the vertical angle on ultra wide screens and on the horizontal on phones.
+ let scale=clamp(aspect(),.75,1.92)
+ let v=clamp(f/(scale**.597*1.222),.0813,1.483)
+ return [v*aspect(),v]
+}
+function paint(){
+ if(!cacheReady||gl.isContextLost())return
+ const [w,h]=fov()
+ gl.uniform1i(daylight,idx===0?1:0)
+ gl.uniform4f(uniforms,dist(ang)*rad,tilt*rad,w,h)
+ gl.drawArrays(gl.TRIANGLES,0,3)
+ dirty=false
+}
+function setState(which,on){$(which).setAttribute('aria-pressed',String(on))}
+function rotate(on){
+ spin=on;setState('sweep',spin);spinTime=performance.now()
+ if(on)clearFocus()
+}
+function clearFocus(){pivot=null;sub=-1;updateCue()}
+function updateCue(){if(idx<0)return
+ let l=stations[idx][3]
+ $('cue').textContent=l[(sub+1)%l.length][3]
+}
+function manual(){
+ if(spin)rotate(false)
+ if(pivot!==null)pivot=null
+ dirty=true
+}
+function aim(next,immediate=false){
+ if(idx<0)return
+ rotate(false)
+ let l=stations[idx][3]
+ sub=(next+l.length)%l.length
+ let [y,p,k]=l[sub]
+ if(aspect()<.8){
+   const mobileView=[[[-11,-3.75,105.1],[9.64,-23.9,74],[-17,10,82],[180,18.8,73]],[[ -3,15,87],[-.33,21,60],[-97,12,91],[175,12,87]],[[11,-18,91],[23,-42,71],[-53,7,99],[30,18,78]],[[0,-12,84],[-9,-32,59],[5,18,83],[9,76,81]],[[-2,4,87],[-6,-3,72],[39,3,55],[96,6,87]],[[-4,8,93],[-5,11,83],[85,20,106],[-108,-5,85]]]
+   ;[y,p,k]=mobileView[idx][sub]
+ }
+ if(immediate||reduced){ang=y;tilt=p;gate=k;dirty=true;pivot=null}
+ else{
+   let delta=dist(y-ang)
+   pivot={start:performance.now(),duration:710+Math.abs(delta)*6.5,base:[ang,tilt,gate],delta:[delta,p-tilt,k-gate]}
+ }
+ updateCue()
+}
+function camera(now){
+ const elapsed=clamp((now-time)*.001,0,.06)
+ time=now
+ if(!busy){
+   if(keys.size){
+     const down=k=>+keys.has(k)
+     let dx=down('ArrowRight')-down('ArrowLeft')+down('d')-down('a')
+     let dy=down('ArrowUp')-down('ArrowDown')+down('w')-down('s')
+     ang+=dx*elapsed*.74*gate;tilt=clamp(tilt+dy*elapsed*.61*gate,-89.91,89.91);dirty=true
+   }
+   if(pivot!==null){
+    const t=clamp((now-pivot.start)/pivot.duration,0,1),k=ease(t),base=pivot.base,d=pivot.delta
+    ang=base[0]+k*d[0];tilt=base[1]+k*d[1]
+    gate=clamp(base[2]+k*d[2]+Math.sin(pi*t)**2*Math.min(24,.21*Math.abs(d[0])),22,107)
+    if(t>=1)pivot=null
+    dirty=true
+   }
+   if(spin&&!document.hidden){
+    ang+=elapsed*4.8*ease(clamp((now-spinTime)/1290,0,1));dirty=true
+   }
+ }
+ if(dirty)paint()
+ requestAnimationFrame(camera)
+}
+async function photo(raw){
+ let src=new Image()
+ src.src=raw
+ await src.decode()
+ let w=src.naturalWidth,h=src.naturalHeight
+ let limit=Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE),navigator.deviceMemory&&navigator.deviceMemory<4?4096:8192)
+ while(w>limit){w=Math.floor(w/2);h=Math.floor(h/2)}
+ for(;;){
+   let target=src
+   if(w!==src.naturalWidth){
+     target=document.createElement('canvas')
+     target.width=w;target.height=h
+     let ctx=target.getContext('2d',{alpha:false})
+     ctx.imageSmoothingQuality='high';ctx.drawImage(src,0,0,w,h)
+   }
+   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,gl.RGBA,gl.UNSIGNED_BYTE,target)
+   gl.generateMipmap(gl.TEXTURE_2D)
+   if(gl.getError()===gl.NO_ERROR)break
+   if(gl.isContextLost()||w<3800)throw new Error('全景需要更多图形内存。请关闭其他 3D 窗口后重新打开。')
+   w>>=1;h>>=1
+ }
+ canvas.dataset.size=w
+ src.src=''
+}
+const wait=n=>new Promise(r=>setTimeout(r,n))
+async function select(i,direct=false){
+ i=(i+stations.length)%stations.length
+ if(busy){que=i;return}
+ if(i===idx&&!direct){aim(0);return}
+ que=-1;busy=true;keys.clear();rotate(false);drag.clear();document.body.classList.remove('dragging');pivot=null
+ const first=idx===-1
+ try{
+   if(!first&&!direct&&!reduced){$('veil').classList.add('shade');await wait(291)}
+   if(!first)$('loader').textContent=stations[i][0]
+   await photo(photos[i])
+   cacheReady=true;idx=i
+   buttons.forEach((b,j)=>b.setAttribute('aria-current',i===j?'true':'false'))
+   $('n').textContent=String(i+1).padStart(2,'0')
+   $('en').textContent=stations[i][1]
+   $('title').textContent=stations[i][0]
+   aim(0,true);paint()
+   canvas.dataset.index=i
+   $('loader').textContent=''
+   $('veil').classList.remove('shade')
+   if(first){
+    $('hint').textContent=touch?'拖动环视　·　双指缩放　·　点选下方站点':'拖动环视　·　滚轮缩放　·　空格切换取景　·　H 隐藏界面'
+    setTimeout(()=>$('hint').style.opacity=0,6500)
+   }
+ }catch(err){warn(err.message);console.error(err)}
+ finally{busy=false;if(que>=0&&que!==idx){let k=que;que=-1;select(k)}else que=-1}
+}
+async function sound(){
+ try{if(track.paused)await track.play();else track.pause();setState('sound',!track.paused)}
+ catch(e){note('请点按配乐图标播放音乐')}
+}
+async function full(){
+ try{
+ if(document.fullscreenElement)await document.exitFullscreen()
+ else await document.documentElement.requestFullscreen()
+ }catch{note('当前设备可使用浏览器全屏')}
+}
+function toggle(){
+ const hide=ui.classList.toggle('clean')
+ ui.inert=hide
+ $('reveal').tabIndex=hide?0:-1
+ canvas.focus({preventScroll:true})
+}
+function zoom(k){manual();gate=clamp(gate*k,22,112)}
+function go(n){select((que>=0?que:idx)+n)}
+function pair(){let [a,b]=[...drag.values()];return Math.max(.001,Math.hypot(a[0]-b[0],a[1]-b[1]))}
+function bind(){
+ stations.forEach((s,i)=>{
+   const b=document.createElement('button')
+   b.innerHTML=symbol+'<span>'+s[2]+'</span>'
+   b.setAttribute('aria-label',(i+1)+' '+s[0]);b.onclick=()=>select(i)
+   $('line').appendChild(b);buttons.push(b)
+ })
+ $('in').onclick=()=>zoom(.812);$('out').onclick=()=>zoom(1.23)
+ $('reset').onclick=()=>aim(0);$('focus').onclick=()=>aim(sub+1)
+ $('screen').onclick=full;$('screen').hidden=!document.documentElement.requestFullscreen
+ $('sound').onclick=sound;$('sweep').onclick=()=>rotate(!spin)
+ $('reveal').tabIndex=-1;$('reveal').onclick=$('clear').onclick=toggle
+ canvas.addEventListener('wheel',e=>{e.preventDefault();if(!busy)zoom(Math.exp(clamp(e.deltaY*(e.deltaMode?18:1),-238,238)*.00116))},{passive:false})
+ canvas.addEventListener('pointerdown',e=>{
+  if(e.button!==0||busy)return
+  canvas.setPointerCapture(e.pointerId)
+  drag.set(e.pointerId,[e.clientX,e.clientY])
+  manual()
+  if(drag.size===1)start=[e.clientX,e.clientY,performance.now()]
+  else start=null
+  if(drag.size===2)pressGain=pair()*gate
+ })
+ canvas.addEventListener('pointermove',e=>{
+  const old=drag.get(e.pointerId);if(!old||busy)return
+  const {clientX:x,clientY:y}=e
+  drag.set(e.pointerId,[x,y])
+  if(drag.size===1){
+    let [w,h]=fov()
+    ang-=Math.atan2(2*(x-old[0])*w,innerWidth)/rad
+    tilt=clamp(tilt+Math.atan2(2*(y-old[1])*h,innerHeight)/rad,-89.91,89.91)
+  }else if(drag.size===2)gate=clamp(pressGain/pair(),22,107)
+  if(!start||Math.hypot(start[0]-x,start[1]-y)>5){document.body.classList.add('dragging');$('hint').style.opacity=0}
+  dirty=true
+ })
+ function end(e){
+  if(!drag.has(e.pointerId))return
+  drag.delete(e.pointerId)
+  if(!drag.size){
+    if(start&&ui.classList.contains('clean')&&Math.hypot(start[0]-e.clientX,start[1]-e.clientY)<6&&performance.now()-start[2]<320)toggle()
+    document.body.classList.remove('dragging')
+  }
+ }
+ ;['pointerup','lostpointercapture','pointercancel'].forEach(n=>canvas.addEventListener(n,end))
+ canvas.addEventListener('dblclick',()=>aim(0))
+ function key(e){
+  if(e.ctrlKey||e.altKey||e.metaKey)return
+  let k=e.key.length===1?e.key.toLowerCase():e.key
+  if(k===' '&&e.target.tagName==='BUTTON'&&e.target.matches(':focus-visible'))return
+  if(['ArrowUp','ArrowRight','ArrowLeft','ArrowDown','w','a','s','d'].includes(k)){keys.add(k);manual();e.preventDefault();return}
+  if(e.repeat)return
+  if(/^[1-6]$/.test(k))select(Number(k)-1)
+  else if(k==='h')toggle()
+  else if(k==='g')rotate(!spin)
+  else if(k==='f')full()
+  else if(k==='b')sound()
+  else if(k==='v'||k==='Home')aim(0)
+  else if(k==='+'||k==='=')zoom(.812)
+  else if(k==='-'||k==='_')zoom(1.23)
+  else if(k===' ')aim(sub+1)
+  else if(k==='['||k==='PageUp')go(-1)
+  else if(k===']'||k==='PageDown')go(1)
+  else return
+  e.preventDefault()
+ }
+ addEventListener('keydown',key)
+ addEventListener('keyup',e=>keys.delete(e.key.length===1?e.key.toLowerCase():e.key))
+ addEventListener('blur',()=>{keys.clear();drag.clear();document.body.classList.remove('dragging')})
+ addEventListener('resize',resize)
+ canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();cacheReady=false;$('loader').textContent='恢复全景中';$('veil').classList.add('shade')})
+ canvas.addEventListener('webglcontextrestored',()=>{turnOn();$('fail').hidden=true;select(Math.max(0,idx),true)})
+}
+try{turnOn();bind();select(initial,true);requestAnimationFrame(camera)}
+catch(err){warn(err.message);console.error(err)}
+</script>
+</body></html>

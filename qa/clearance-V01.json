@@ -1,0 +1,43 @@
+{
+  "shot": "V01",
+  "geometry": "visible rigid mesh, path of optical centre, linear segments at 1/8 frames; render instances and visible projections reviewed separately",
+  "steps": 509,
+  "gate_m": 0.25,
+  "meshes": 2353,
+  "moving": 12,
+  "BVHs": 6,
+  "swept_hits": [],
+  "nearest": [
+    {
+      "part": "Coin operated distance finder",
+      "clearance_m": 1.96272,
+      "near_offset": 51.125
+    },
+    {
+      "part": "Bronze set into rain-dark limestone",
+      "clearance_m": 1.96913,
+      "near_offset": 57.25
+    },
+    {
+      "part": "Ribbed pedestal",
+      "clearance_m": 1.98722,
+      "near_offset": 47.625
+    },
+    {
+      "part": "Brass newels and bronze handrail.001",
+      "clearance_m": 2.22461,
+      "near_offset": 55.25
+    },
+    {
+      "part": "Brass newels and bronze handrail",
+      "clearance_m": 2.29849,
+      "near_offset": 56.125
+    },
+    {
+      "part": "Deep star field",
+      "clearance_m": 143793.37309,
+      "near_offset": -0.25
+    }
+  ],
+  "passed": true
+}

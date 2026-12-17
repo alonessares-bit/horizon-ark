@@ -1,0 +1,12 @@
+{
+  "name": "meridian-tender-optional",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "tender": "node importTender.mjs"
+  },
+  "dependencies": {
+    "three": "0.180.0",
+    "playwright-core": "1.56.1"
+  }
+}

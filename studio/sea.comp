@@ -1,0 +1,183 @@
+#version 430
+// The scene and the depth channel are linear float passes from the same Cycles camera.
+// Coordinates in metres. Directional scattering in a 3D field locked to the planet.
+layout(local_size_x=8,local_size_y=8) in;
+layout(binding=1,rgba32f) uniform writeonly image2D frame;
+uniform sampler3D field;
+uniform sampler2D source;
+uniform mat3 camera;
+uniform vec3 eye;
+uniform vec3 sunlight;
+uniform float ratio;
+uniform float time_s;
+uniform float amount;
+uniform float height0;
+uniform float room;
+uniform int debug_mode;
+uniform int taps;
+uniform int walkSteps;
+uniform int level;
+const vec3 cold=vec3(.168,.317,.478);
+const vec3 hearth=vec3(1.,.521,.245);
+float sat(float f){return clamp(f,0.,1.);}
+float sq(float a){return a*a;}
+float hg(float g,float c){return (1.-g*g)/pow(max(1.+g*g-2.*g*c,.001),1.5);}
+float vnoise(vec3 p,int c){return textureLod(field,p,0.)[c];}
+vec4 field4(vec3 p){return textureLod(field,p,0.);}
+float jitter(ivec2 uv, int n){
+    uvec3 s=uvec3(uv,n);
+    s=s*1664525u+1013904223u;
+    s.x+=s.y*s.z;s.y+=s.z*s.x;s.z+=s.x*s.y;
+    s^=s>>16u;
+    s.x+=s.y*s.z;s.y+=s.z*s.x;s.z+=s.x*s.y;
+    return float(s.x)*(1./4294967296.);
+}
+vec2 profiles(vec3 pos){
+    float r=length(pos.xy-vec2(2194,-166));
+    float outwards=smoothstep(6480.,9180.,r);
+    float band=mix(776.,height0,outwards)+128.*sin(dot(pos.xy,vec2(.00084,.00051)));
+    float wide=mix(542.,871.,outwards);
+    // Lower and sparser in the central basin, soft turbulence around the rim.
+    float layer=(pos.z-band)/wide;
+    float tide=smoothstep(2150.,5800.,r)*smoothstep(-.776,.42,sin(dot(pos.xy,vec2(-.000551,.001017))+2.23));
+    float cover=mix(-.148+.122*tide,.142,outwards);
+    cover+=.061*smoothstep(14618.,22108.,r);
+    cover-=.181*(1.-smoothstep(1065.,3459.,r));
+    cover+=.204*(1.-smoothstep(1300.,5338.,length(pos.xy-vec2(-6614,-6042))));
+    return vec2(layer,cover);
+}
+float sigma(vec3 pos,bool full){
+    vec2 l=profiles(pos);
+    if(abs(l.x)>1.34)return 0.;
+    vec3 g=pos-vec3(23.86*time_s,9.4*time_s,2.91*time_s);
+    vec3 p=g*vec3(.000079,.000121,.000204)+vec3(.746,.215,.254);
+    vec4 low=field4(p);
+    float z=l.x+.27*(low.z-.473);
+    float f=-.291*z*z-.062*abs(z)+l.y+amount;
+    vec4 n=field4(p*2.933+.123);
+    float base=.73*low.r+.128*low.g+.143*(n.g+.03)+.25*(n.r-.5)+f;
+    if(base<.388)return 0.;
+    vec4 d=field4((p.yxz+vec3(n.gr,n.a)*.003)*8.817);
+    float rim=.132*(d.g-.47)+.079*(d.r-.49);
+    if(full){
+        vec4 a=field4(p.zxy*23.61+n.g*.028);
+        rim+=.072*(a.g-.49)+.069*(a.r-.487)+.061*(vnoise(74.*p+d.g*.064,1)-.481);
+    }
+    float b=base+rim;
+    return (.0008+.0106*smoothstep(.498,.754,b))*smoothstep(.492,.611,b);
+}
+const vec3 sunset=vec3(1.,.652,.379);
+float nightfall(vec3 p,vec3 ld,float curve){
+    float optical=0.;
+    float l=31.;
+    for(int i=0;i<9;i++){
+        vec3 x=p+ld*(l*(1.+.05*curve));
+        optical+=sigma(x,false)*l*.691;
+        l=l*1.756;
+    }
+    return optical;
+}
+vec3 clight(vec3 p,vec3 ld,float phase,float x,float mu){
+    float od=nightfall(p,ld,x);
+    float multiple=exp(-od*.109);
+    float h=sat(.5+.51*profiles(p).x);
+    float ambient=.059+.181*h;
+    vec3 sky=vec3(.19,.286,.456)*ambient*(1.+multiple);
+    float sun=exp(-od)*(.381+.619*(1.-exp(-max(.0,od+.161)*2.9)))+.19*exp(-.361*od)+.082*multiple;
+    vec3 direct=(.363+.496*phase)*sun*sunset;
+    vec3 lighting=sky+direct+vec3(.071,.086,.109)*multiple;
+    return lighting;
+}
+vec3 airlight(vec3 d,float mu,float t){
+    vec3 light=mix(vec3(.172,.294,.428),vec3(.471,.72,.886),smoothstep(10683.,37600.,t));
+    light+=pow(max(mu,0.),6.)*vec3(.693,.352,.111);
+    light+=pow(max(mu,0.),49.)*vec3(1.156,.647,.269);
+    return light;
+}
+float fog(vec3 d,float t,float z){
+    float thick=smoothstep(20100.,38600.,t);
+    float k=1.-exp(-t*.00000957);
+    float aerial=exp(-max(z-2660.,0.)*.000339);
+    return sat((k*.597+thick*.683)*aerial)*(1.-.461*smoothstep(.39,.91,-d.z));
+}
+vec3 scene(vec4 inP,vec3 d,float dist,float mu){
+    vec3 ray=inP.rgb;
+    vec3 p=eye+d*dist;
+    if(dist<27600.){
+        vec3 bluish=vec3(.531,.713,.816);
+        ray*=mix(bluish,vec3(.861,.824,.788),smoothstep(.18,2.34,ray.r));
+        float m=nightfall(p+vec3(0,0,197.),sunlight,.5);
+        ray*=.596+.404*exp(-.45*m);
+        ray+=vec3(.0012,.0026,.0046);
+    }
+
+    // The orbital object and the sky can be seen through a finite scattering layer.
+    float u=(eye.z+dist*d.z);
+    float k=fog(d,dist,u);
+    float g=abs(d.z+.059);
+    float w=1.-smoothstep(.009,.185,g);
+    float limb=exp(-g*11.19);
+    float halo=clamp(.559*w+.423*limb,0.,.98);
+    float f=smoothstep(23297.,35097.,dist);
+    if(dist>23600.)k=mix(k,halo,f);
+    if(dist>29600.)ray*=mix(vec3(.937,.98,.941),vec3(.648,.757,.88),smoothstep(.051,.509,g));
+    // At the outer edge of the modeled ocean the optical path is over 80 km.
+    // Match the haze on the last strip of seawater to the sky beyond it.
+    k=mix(k,1.,smoothstep(51000.,86500.,dist)*smoothstep(.002,.031,-d.z));
+    return mix(ray,airlight(d,mu,dist),k);
+}
+vec4 integrate(vec3 d,float tEnd,float seed,float mu,vec3 base){
+    if(d.z>-.0001 || eye.z<4097.)return vec4(base,0.);
+    float a=max(0.,(eye.z-4340.)/-d.z);
+    float b=min(min(tEnd,63200.),(eye.z+78.)/-d.z);
+    if(b<=a)return vec4(base,0.);
+    float span=b-a;
+    float maxDs=max(span/float(walkSteps),18.);
+    float w=hg(.68,mu)*.245+hg(-.27,mu)*.22+hg(.21,mu)*.535;
+    vec3 sum=vec3(0);
+    float trans=1.;
+    float t=a+seed*maxDs;
+    int total=0;
+    for(int i=0;i<720;i++){
+        if(t>=b||trans<.0021||i>=walkSteps)break;
+        vec3 p=eye+d*t;
+        float q=sigma(p,true);
+        if(q>.0000001){
+            float atten=exp(-q*maxDs);
+            vec3 inscatter=clight(p,sunlight,w,seed,mu);
+            if(debug_mode==6)inscatter=vec3(nightfall(p,sunlight,seed)*.21);
+            float k=fog(d,t,p.z)*.638;
+            k=mix(k,1.,smoothstep(25461.,61611.,t));
+            sum+=trans*(1.-atten)*mix(inscatter,airlight(d,mu,t),k);
+            trans*=atten;
+            total++;
+        }
+        t+=maxDs;
+    }
+    if(debug_mode==4)return vec4(float(total)/93.,0.,.23,1.);
+    if(debug_mode==5)return vec4(vec3(1.-trans),1.);
+    return vec4(sum+base*trans,1.-trans);
+}
+void main(){
+    ivec2 px=ivec2(gl_GlobalInvocationID.xy);
+    ivec2 size=imageSize(frame);
+    if(any(greaterThanEqual(px,size)))return;
+    vec4 inP=texelFetch(source,px,0);
+    vec2 st=(vec2(px)+.5-vec2(size)*.5)/float(size.x);
+    vec3 ray=camera*vec3(st.x*ratio,-st.y*ratio,1.);
+    float dist=min(150000.,inP.a*length(ray));
+    vec3 d=normalize(ray);
+    float mu=clamp(dot(d,sunlight),-.99999,.99999);
+    vec3 s=scene(inP,d,dist,mu);
+    vec3 finalColor=vec3(0.);
+    float rnd=jitter(px,940);
+    for(int i=0;i<taps;i++){
+        float v=(float(i)+rnd)/float(taps);
+        finalColor+=integrate(d,dist,v,mu,s).rgb;
+    }
+    finalColor/=float(taps);
+    if(debug_mode==1)finalColor=vec3(dist/60000.);
+    if(debug_mode==2)finalColor=inP.rgb;
+    if(debug_mode==3)finalColor=s;
+    imageStore(frame,px,vec4(max(vec3(0.),finalColor),1.));
+}

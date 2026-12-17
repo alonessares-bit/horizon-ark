@@ -1,0 +1,47 @@
+#version 430
+// Periodic cloud texture. RGB = signed shape, erosion, softer low frequency.
+layout(local_size_x=8,local_size_y=8,local_size_z=4) in;
+layout(binding=0,rgba16f)uniform writeonly image3D clouds;
+vec3 hash(ivec3 cell,int m){
+    uvec3 s=uvec3(cell & (m-1));
+    s=s*1664525u+1013904223u;
+    s.x+=s.y*s.z;s.y+=s.z*s.x;s.z+=s.x*s.y;
+    s^=(s>>16u);
+    s.x+=s.y*s.z;s.y+=s.z*s.x;s.z+=s.x*s.y;
+    return vec3(s)*(1./4294967296.);
+}
+float grad(ivec3 cell,vec3 v,int n) {
+    vec3 h=2.*hash(cell,n)-1.;
+    return dot(h,v)*inversesqrt(max(dot(h,h),.000001));
+}
+float perlin(vec3 coord, int n) {
+    vec3 p=coord*float(n);
+    ivec3 ip=ivec3(floor(p));
+    vec3 f=fract(p);
+    vec3 w=f*f*f*(f*(6.*f-15.)+10.);
+    vec3 x=vec3(1,0,0),y=vec3(0,1,0),z=vec3(0,0,1);
+    return mix(mix(mix(grad(ip,f,n),grad(ip+ivec3(x),f-x,n),w.x),
+            mix(grad(ip+ivec3(y),f-y,n),grad(ip+ivec3(x+y),f-x-y,n),w.x),w.y),
+            mix(mix(grad(ip+ivec3(z),f-z,n),grad(ip+ivec3(x+z),f-x-z,n),w.x),
+            mix(grad(ip+ivec3(y+z),f-y-z,n),grad(ip+ivec3(1),f-1.,n),w.x),w.y),w.z);
+}
+float lumps(vec3 p,int n){
+    p*=n;ivec3 i=ivec3(floor(p));
+    vec3 f=fract(p);float h=2.;
+    for(int k=-1;k<=1;k++)for(int j=-1;j<=1;j++)for(int l=-1;l<=1;l++){
+        ivec3 id=ivec3(l,j,k);
+        vec3 v=vec3(id)+.94*hash(i+id,n)+.03-f;
+        h=min(h,dot(v,v));
+    }
+    return 1.-min(sqrt(h),1.);
+}
+void main(){
+    ivec3 q=ivec3(gl_GlobalInvocationID);
+    vec3 p=(vec3(q)+.5)/vec3(imageSize(clouds));
+    float low=.61*perlin(p,4)+.263*perlin(p,8)+.127*perlin(p,16);
+    vec3 u=p+vec3(low*.026,low*.02,low*.012);
+    float cells=.603*lumps(u,8)+.261*lumps(u,16)+.136*lumps(u,32);
+    float noise=.5+.679*low+.085*perlin(p,32)+.057*perlin(p,64);
+    float g=.5+.52*perlin(p,4)+.24*perlin(p,8)+.121*perlin(p,16)+.072*perlin(p,32);
+    imageStore(clouds,q,vec4(noise,cells,g,.5+perlin(p,16)*.731));
+}

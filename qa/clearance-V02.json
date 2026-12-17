@@ -1,0 +1,58 @@
+{
+  "shot": "V02",
+  "geometry": "visible rigid mesh, path of optical centre, linear segments at 1/8 frames; render instances and visible projections reviewed separately",
+  "steps": 349,
+  "gate_m": 6.0,
+  "meshes": 2353,
+  "moving": 15,
+  "BVHs": 55,
+  "swept_hits": [],
+  "nearest": [
+    {
+      "part": "Hundredth meridian 5.006",
+      "clearance_m": 568.46928,
+      "near_offset": 43.25
+    },
+    {
+      "part": "Hundredth meridian 4.006",
+      "clearance_m": 614.86923,
+      "near_offset": 43.25
+    },
+    {
+      "part": "West lock • service galleries, counterweights and crow steps",
+      "clearance_m": 626.4196,
+      "near_offset": 19.25
+    },
+    {
+      "part": "VII • the bell bridge / funicular exchange",
+      "clearance_m": 671.41236,
+      "near_offset": 43.25
+    },
+    {
+      "part": "Eclipse ring.001",
+      "clearance_m": 678.5366,
+      "near_offset": 21.0
+    },
+    {
+      "part": "Interlocking towers • near west",
+      "clearance_m": 679.88045,
+      "near_offset": 20.875
+    },
+    {
+      "part": "Pillars of the tide.006",
+      "clearance_m": 684.96181,
+      "near_offset": 20.875
+    },
+    {
+      "part": "Tethers",
+      "clearance_m": 718.12021,
+      "near_offset": 1.875
+    },
+    {
+      "part": "Sky blocks • Quarters / 3.100",
+      "clearance_m": 736.80319,
+      "near_offset": 43.25
+    }
+  ],
+  "passed": true
+}

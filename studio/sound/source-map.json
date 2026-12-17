@@ -1,0 +1,352 @@
+{
+  "pno45": {
+    "file": "pno_A1.wav",
+    "cutIn": 17,
+    "frames": 211680,
+    "repository": "https://github.com/sgossner/VCSL",
+    "commit": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+    "path": "Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_A1_v2_rr1_Player.wav",
+    "sha256": "3fb2818cbf799cebcd91798f949cacb01e287e12a33158c6520bf381c73f4689",
+    "pcm16le_sha256": "6c554b65928a019841544b19465a4e3d82acbf396397cc1b1bdcfd58ab7342aa"
+  },
+  "pno50": {
+    "file": "pno_D2.wav",
+    "cutIn": 17,
+    "frames": 211680,
+    "repository": "https://github.com/sgossner/VCSL",
+    "commit": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+    "path": "Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_D2_v2_rr1_Player.wav",
+    "sha256": "921177c089d77f243e7ca3add1752840345f9c8fb765a6357211dfb5dc410b21",
+    "pcm16le_sha256": "a8a8002fde6f86e1ad4d1855c750d6e8da3b112734cded37b9cd07edd0d528af"
+  },
+  "pno58": {
+    "file": "pno_A#2.wav",
+    "cutIn": 17,
+    "frames": 211680,
+    "repository": "https://github.com/sgossner/VCSL",
+    "commit": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+    "path": "Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_A#2_v2_rr1_Player.wav",
+    "sha256": "1de35d91b4a5623b13433beab9d137e01ad99e2156cf5369d2800ff6e0c44b78",
+    "pcm16le_sha256": "d0fe56711857367dfd7e8ba44649a5ac1e1334fbd9fd47af38211f75ea00440f"
+  },
+  "pno62": {
+    "file": "pno_D3.wav",
+    "cutIn": 17,
+    "frames": 211680,
+    "repository": "https://github.com/sgossner/VCSL",
+    "commit": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+    "path": "Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_D3_v2_rr1_Player.wav",
+    "sha256": "72f04ebb9fe1e05c95f891d1fb3141d459a810e9757ba80ae89d5badb0ddb4b3",
+    "pcm16le_sha256": "413c90693a3883c604551e84fd24725491faf3e609e315edeefa88189fbaca05"
+  },
+  "pno68": {
+    "file": "pno_G#3.wav",
+    "cutIn": 17,
+    "frames": 211680,
+    "repository": "https://github.com/sgossner/VCSL",
+    "commit": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+    "path": "Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_G#3_v2_rr1_Player.wav",
+    "sha256": "5d2c5634dbed1cbd2f760d756f045247089b2e2962184fa3fcf47cf9c8fd4277",
+    "pcm16le_sha256": "cea2a2861af31e4840300b130db755bbf76036af40ad8f1aeb802cd66d20ee00"
+  },
+  "pno70": {
+    "file": "pno_A#3.wav",
+    "cutIn": 17,
+    "frames": 211680,
+    "repository": "https://github.com/sgossner/VCSL",
+    "commit": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+    "path": "Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_A#3_v2_rr1_Player.wav",
+    "sha256": "3465aff6bcc622a7025fa0a0006d9aa1aeb378a6cd7ccda662225bf748e6e9f0",
+    "pcm16le_sha256": "ed1d15321c195b60ec981ed23119c691d48e49d53d5c087ba1f848184e79dd20"
+  },
+  "pno74": {
+    "file": "pno_D4.wav",
+    "cutIn": 0,
+    "frames": 211680,
+    "repository": "https://github.com/sgossner/VCSL",
+    "commit": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+    "path": "Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_D4_v2_rr1_Player.wav",
+    "sha256": "7eee232754d6e6b6b6f060b52758a971e60c2a0c651bfb1d0164b21fb32aa9ae",
+    "pcm16le_sha256": "baac5190e1a75aca7cf6eea2bcd0bb6f057776f5ea73375506942b99564ab136"
+  },
+  "pno76": {
+    "file": "pno_E4.wav",
+    "cutIn": 17,
+    "frames": 211680,
+    "repository": "https://github.com/sgossner/VCSL",
+    "commit": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+    "path": "Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_E4_v2_rr1_Player.wav",
+    "sha256": "0b3357ea1c4313d196defebd8d1f02291889c6d1484f94652fa68b82768315c8",
+    "pcm16le_sha256": "65d0c1ef21d88ef5b862011fb9758046fadb7d880405ac038018e043fa0dfefe"
+  },
+  "pno80": {
+    "file": "pno_G#4.wav",
+    "cutIn": 0,
+    "frames": 211680,
+    "repository": "https://github.com/sgossner/VCSL",
+    "commit": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+    "path": "Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_G#4_v2_rr1_Player.wav",
+    "sha256": "5a90fad68dbcd5610412bd23838c8c70b2fc1acd268980ae66773d595e9b1aa0",
+    "pcm16le_sha256": "a0fbc4995c7fc61adac2fac7b5bf605148e29ec7f666d2539a5fba2f2847d0ad"
+  },
+  "pno84": {
+    "file": "pno_C5.wav",
+    "cutIn": 0,
+    "frames": 211680,
+    "repository": "https://github.com/sgossner/VCSL",
+    "commit": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+    "path": "Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_C5_v2_rr1_Player.wav",
+    "sha256": "f56e64651eed9bdc88abb53eff3beb9a6e89d787f29fef7758f04b6da09397c9",
+    "pcm16le_sha256": "7c63ae477ba3f4a8a8a37d617bdae9508d28396d12199848df183c63a2308682"
+  },
+  "hp55": {
+    "file": "hp_G3.wav",
+    "cutIn": 2789,
+    "frames": 211680,
+    "repository": "https://github.com/sgossner/VCSL",
+    "commit": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+    "path": "Chordophones/Composite Chordophones/Concert Harp/KSHarp_G3_mf1.wav",
+    "sha256": "62600eb1b37bc2829ca65351f7ca7e506c9ae472abd5bea0765a8b8fa7df2772",
+    "pcm16le_sha256": "5268c3f526cc0c9e7b828b6ec090090c757795c65da6a18b6d8c2997942ebb97"
+  },
+  "hp62": {
+    "file": "hp_D4.wav",
+    "cutIn": 941,
+    "frames": 211680,
+    "repository": "https://github.com/sgossner/VCSL",
+    "commit": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+    "path": "Chordophones/Composite Chordophones/Concert Harp/KSHarp_D4_mf1.wav",
+    "sha256": "ebfde8aab4411019e37e3426f4dd88d6a52a38c2d0261d7f10ec63d8ff584dc7",
+    "pcm16le_sha256": "2df7160968f44e40436df224c4259d608ae67fbd43fe5604b7ac899d6cb0fe47"
+  },
+  "hp69": {
+    "file": "hp_A4.wav",
+    "cutIn": 809,
+    "frames": 211680,
+    "repository": "https://github.com/sgossner/VCSL",
+    "commit": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+    "path": "Chordophones/Composite Chordophones/Concert Harp/KSHarp_A4_mf1.wav",
+    "sha256": "3665f3975cad4a33f46784aa4f896f4b4319ba2b7831e892d975bc38c9f09f23",
+    "pcm16le_sha256": "217eccabd5f49200a43546276109f167f230034a850bdbccdde09dac0d2f48d8"
+  },
+  "hp72": {
+    "file": "hp_C5.wav",
+    "cutIn": 941,
+    "frames": 211680,
+    "repository": "https://github.com/sgossner/VCSL",
+    "commit": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+    "path": "Chordophones/Composite Chordophones/Concert Harp/KSHarp_C5_mf1.wav",
+    "sha256": "7c8b862f6fd3f1442ed87537af976d84bda8c05a5b4900e8907d570b5202a517",
+    "pcm16le_sha256": "5c831b91efa81681c608758c25d171c80df29f97c6c484e07729d1cbf7aceeb7"
+  },
+  "hp76": {
+    "file": "hp_E5.wav",
+    "cutIn": 941,
+    "frames": 211680,
+    "repository": "https://github.com/sgossner/VCSL",
+    "commit": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+    "path": "Chordophones/Composite Chordophones/Concert Harp/KSHarp_E5_mf1.wav",
+    "sha256": "95dd9ddb0bd15bee7687906e00f25aafcaa43020cc9501f0e8b6cabf0e9a53ec",
+    "pcm16le_sha256": "754c9246f0aae8ef99e6fa08b494163b20a1337a6948a1d249c961df50706f2b"
+  },
+  "hp79": {
+    "file": "hp_G5.wav",
+    "cutIn": 809,
+    "frames": 211680,
+    "repository": "https://github.com/sgossner/VCSL",
+    "commit": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+    "path": "Chordophones/Composite Chordophones/Concert Harp/KSHarp_G5_mf1.wav",
+    "sha256": "f2004dfc617997fbabc6f849add2af06f4f859361c44a8fca0f993dc7f999540",
+    "pcm16le_sha256": "f9c748095c48441c15fcf7a835107b6e373ee27dce6b2d2b2e213bf6a845a5b6"
+  },
+  "hp86": {
+    "file": "hp_D6.wav",
+    "cutIn": 809,
+    "frames": 171117,
+    "repository": "https://github.com/sgossner/VCSL",
+    "commit": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+    "path": "Chordophones/Composite Chordophones/Concert Harp/KSHarp_D6_mf1.wav",
+    "sha256": "b040b61fb279efa1a9b9c60dcbd8626a37f57ffb30f3b50747a2123ee4db5bd2",
+    "pcm16le_sha256": "73caaf6db5ca86e6bc5bf1b3099db01eab2ecb120d8eb13abe52a39162a263b5"
+  },
+  "vl57": {
+    "file": "vl_A2.wav",
+    "cutIn": 4109,
+    "frames": 284445,
+    "repository": "https://github.com/sgossner/VSCO-2-CE",
+    "commit": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+    "path": "Strings/Violin Section/susVib/VlnEns_susVib_A2_v1.wav",
+    "sha256": "5b3ff9f991642a6dc2fdad56a7d94f581077d2c4082cc1ed89156737716ff22c",
+    "pcm16le_sha256": "bc61a8af554b7f3dcaf52880537992cb0b9d655f4bde97f946627aaba2f36626"
+  },
+  "vl62": {
+    "file": "vl_D3.wav",
+    "cutIn": 3317,
+    "frames": 284445,
+    "repository": "https://github.com/sgossner/VSCO-2-CE",
+    "commit": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+    "path": "Strings/Violin Section/susVib/VlnEns_susVib_D3_v1.wav",
+    "sha256": "583e660bc5daa4e094aef5fc014fbb92751040be8741ed7a16847306a1fe0a99",
+    "pcm16le_sha256": "b21742497967b32eb4dc7ade9aa117bc5bc6702e30486a6d4ffc1fe15e358089"
+  },
+  "vl66": {
+    "file": "vl_F#3.wav",
+    "cutIn": 2789,
+    "frames": 284445,
+    "repository": "https://github.com/sgossner/VSCO-2-CE",
+    "commit": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+    "path": "Strings/Violin Section/susVib/VlnEns_susVib_F#3_v1.wav",
+    "sha256": "8dc13d197373f0d1fe1b0744de57796800bde372906d3667398c55d473a383ea",
+    "pcm16le_sha256": "fbf0ec61175247cafe950f457ec6d9fb90d2188e366071cdb84a88815d141ecc"
+  },
+  "vl69": {
+    "file": "vl_A3.wav",
+    "cutIn": 6221,
+    "frames": 284445,
+    "repository": "https://github.com/sgossner/VSCO-2-CE",
+    "commit": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+    "path": "Strings/Violin Section/susVib/VlnEns_susVib_A3_v1.wav",
+    "sha256": "72817a53dfd2eb61eca94658c14e1cab6017629ca2f27bab8e394c6675bfaad7",
+    "pcm16le_sha256": "f4d1686e77efc16ecd2676ed8c42a2dfb7cfa4180a8fd1eb7ace6fa6d2637aca"
+  },
+  "vl72": {
+    "file": "vl_C4.wav",
+    "cutIn": 3053,
+    "frames": 284445,
+    "repository": "https://github.com/sgossner/VSCO-2-CE",
+    "commit": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+    "path": "Strings/Violin Section/susVib/VlnEns_susVib_C4_v1.wav",
+    "sha256": "c07edd5b2119fa1da2207aba996961b50dd616f69bbcf2300ab271bc6c16239f",
+    "pcm16le_sha256": "616e9a44de5f3c2c4deaa4ddd1c74ce91a5d567118b36c2cbbe7a85c121d7802"
+  },
+  "vl76": {
+    "file": "vl_E4.wav",
+    "cutIn": 1733,
+    "frames": 284445,
+    "repository": "https://github.com/sgossner/VSCO-2-CE",
+    "commit": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+    "path": "Strings/Violin Section/susVib/VlnEns_susVib_E4_v1.wav",
+    "sha256": "787fb4bcfb47d5c88ee1573c8db15f32d345386301be4a8eea6a825847413ae2",
+    "pcm16le_sha256": "01891eddbb192fb423168e63c0646f17b6a47ca29dfb74bccb95523d4dbe2fd9"
+  },
+  "vl79": {
+    "file": "vl_G4.wav",
+    "cutIn": 3845,
+    "frames": 284445,
+    "repository": "https://github.com/sgossner/VSCO-2-CE",
+    "commit": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+    "path": "Strings/Violin Section/susVib/VlnEns_susVib_G4_v1.wav",
+    "sha256": "ed2a89cf254432d2af073699fa43ebfa16cfbc5552c7fc964a184fc434eaaa39",
+    "pcm16le_sha256": "4a38c39dbd4edcf373ac9e81f7b7bad8a5e58cc08ac7d9338b8cba3fc0a80fe5"
+  },
+  "vc40": {
+    "file": "vc_E1.wav",
+    "cutIn": 1337,
+    "frames": 284445,
+    "repository": "https://github.com/sgossner/VSCO-2-CE",
+    "commit": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+    "path": "Strings/Cello Section/susvib/susvib_E1_v1_1.wav",
+    "sha256": "de31a61b02d4e1d5a79b8bc432b0f35fe2e434290ad34402cc0f2dd7dc278cde",
+    "pcm16le_sha256": "a9e216f7b34953c8a31ab44dc148464e48a2118931e7cf0e7d94279bcd610377"
+  },
+  "vc43": {
+    "file": "vc_G1.wav",
+    "cutIn": 5693,
+    "frames": 284445,
+    "repository": "https://github.com/sgossner/VSCO-2-CE",
+    "commit": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+    "path": "Strings/Cello Section/susvib/susvib_G1_v1_1.wav",
+    "sha256": "9e5d24e8e28d6c7f650f9bb2b33d43c13e341a8bd33124c64e23881378b181ba",
+    "pcm16le_sha256": "a2756caad1a44a53c241cc55f6979bea728198f54be51b5fffd5b64dd27302cd"
+  },
+  "vc47": {
+    "file": "vc_B1.wav",
+    "cutIn": 3977,
+    "frames": 284445,
+    "repository": "https://github.com/sgossner/VSCO-2-CE",
+    "commit": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+    "path": "Strings/Cello Section/susvib/susvib_B1_v1_1.wav",
+    "sha256": "4f95c087c4b8d87ee591e9d39c3c9caf085c6f1b9125eac3ca9e4e637da628ee",
+    "pcm16le_sha256": "39f8fb527cfd3fd447fde33b9ce1417d68d3885b19552273921014c190d9e052"
+  },
+  "vc50": {
+    "file": "vc_D2.wav",
+    "cutIn": 1337,
+    "frames": 284445,
+    "repository": "https://github.com/sgossner/VSCO-2-CE",
+    "commit": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+    "path": "Strings/Cello Section/susvib/susvib_D2_v1_1.wav",
+    "sha256": "e8640dec9febc6e39fcf06b19d2c95a85d5ff8c38f13c9879e69f551eaf38ab8",
+    "pcm16le_sha256": "48886c90e26dd3e4bd923f5d93972fec082687c94f9dc4e0cd885bf472569a64"
+  },
+  "vc53": {
+    "file": "vc_F2.wav",
+    "cutIn": 2393,
+    "frames": 284445,
+    "repository": "https://github.com/sgossner/VSCO-2-CE",
+    "commit": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+    "path": "Strings/Cello Section/susvib/susvib_F2_v1_1.wav",
+    "sha256": "162054eab4ba118924f8f8986cf1b17ccfd65211d1945743ffbae30b4953f901",
+    "pcm16le_sha256": "fa60344a474f5cdc78b9cdec618bc5b06fa8bce68d7a7219d47bad87a119c6f8"
+  },
+  "vc57": {
+    "file": "vc_A2.wav",
+    "cutIn": 1205,
+    "frames": 284445,
+    "repository": "https://github.com/sgossner/VSCO-2-CE",
+    "commit": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+    "path": "Strings/Cello Section/susvib/susvib_A2_v1_1.wav",
+    "sha256": "c97a003184fdcb153d6b6c0bae8d82a90592a1b04b06bd7caaeda8b9776d5284",
+    "pcm16le_sha256": "fe1efd32841b76a407311347f0f5ee1514c6086826ae4430a87ff67ae18edd3a"
+  },
+  "vc60": {
+    "file": "vc_C3.wav",
+    "cutIn": 1337,
+    "frames": 284445,
+    "repository": "https://github.com/sgossner/VSCO-2-CE",
+    "commit": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+    "path": "Strings/Cello Section/susvib/susvib_C3_v1_1.wav",
+    "sha256": "a614ee7ca821b44660236e47b89620cf914ec6ad27a99bc0d9764f47dbe512e1",
+    "pcm16le_sha256": "c1d93fe1b7d915e3f8101456bb342c67d520f32799abea536fe1c579a1f32f67"
+  },
+  "vc64": {
+    "file": "vc_E3.wav",
+    "cutIn": 941,
+    "frames": 284445,
+    "repository": "https://github.com/sgossner/VSCO-2-CE",
+    "commit": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+    "path": "Strings/Cello Section/susvib/susvib_E3_v1_1.wav",
+    "sha256": "d2f961e30bf64021cf4acbd88e0e7a1fd1840943ae78c62a711bcce3d109216e",
+    "pcm16le_sha256": "265d941ebb4bccf4d817bf6b497d6f6c983c5ee3e0acefdd28da87da84614ab4"
+  },
+  "hn43": {
+    "file": "hn_G1.wav",
+    "cutIn": 17,
+    "frames": 284445,
+    "repository": "https://github.com/sgossner/VSCO-2-CE",
+    "commit": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+    "path": "Brass/F Horn/sus/MOHorn_sus_G1_v2_1.wav",
+    "sha256": "5f0c30569c0e6b77dc0d70a84cb13e1423dbc8bdbf6c47b54bd8a1f46518aa68",
+    "pcm16le_sha256": "4499059553fa92197321d41c26676f188f3bf149390cbc85bc420c8b6a5e5403"
+  },
+  "hn50": {
+    "file": "hn_D2.wav",
+    "cutIn": 0,
+    "frames": 284445,
+    "repository": "https://github.com/sgossner/VSCO-2-CE",
+    "commit": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+    "path": "Brass/F Horn/sus/MOHorn_sus_D2_v2_1.wav",
+    "sha256": "9155ef0c33c06ebe55daeaaaca7dec4090578af6cf3d6a028fbfa7b7f2ec876e",
+    "pcm16le_sha256": "c480097d862ea0fb0342f6b62b9810ef15cad1e34c60c212dd1c1d2f70651502"
+  },
+  "hn57": {
+    "file": "hn_A2.wav",
+    "cutIn": 0,
+    "frames": 284445,
+    "repository": "https://github.com/sgossner/VSCO-2-CE",
+    "commit": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+    "path": "Brass/F Horn/sus/MOHorn_sus_A2_v2_1.wav",
+    "sha256": "8fab29daee8570e8a272b373e7ad906bbe6b4845c1994897e45112e71233c708",
+    "pcm16le_sha256": "42c5f1736406cfa78d581649ff39eac9515f9128c91c1cfbad9bc567ffdb4d84"
+  }
+}
